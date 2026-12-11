@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About System — College Admin</title>
+  <link rel="stylesheet" href="style/style.css" />
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+</head>
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="btn btn-ghost btn-icon" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h2 class="topbar-title">About Application</h2>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-icon" aria-label="Toggle theme"></button>
+          <div class="admin-pill">
+            <span id="adminAvatarInitials" class="admin-avatar">CA</span>
+            <div class="admin-meta">
+              <strong id="adminNameDisplay">Administrator</strong>
+              <span id="adminEmailDisplay">Loading...</span>
+            </div>
+          </div>
+          <button type="button" id="topbarLogoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="dashboard.html">Dashboard</a>
+          <span>/</span>
+          <span>About</span>
+        </nav>
+
+        <div class="page-header">
+          <div>
+            <h1>System Architecture &amp; Guidelines</h1>
+            <p>Overview of the full-stack College Administration Management System.</p>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <section class="card">
+            <h2 class="card-title" style="margin-bottom: 0.75rem;">Technology Stack</h2>
+            <dl class="detail-list">
+              <div class="detail-row">
+                <dt class="detail-label">Frontend</dt>
+                <dd class="detail-value">HTML5, CSS3, Vanilla JS (Fetch API)</dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">Backend</dt>
+                <dd class="detail-value">Node.js &amp; Express.js (CommonJS)</dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">Database &amp; ODM</dt>
+                <dd class="detail-value">Local MongoDB (college_admin_db) &amp; Mongoose</dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">Authentication</dt>
+                <dd class="detail-value">JWT (HttpOnly Cookie), bcryptjs, CSRF Token</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title" style="margin-bottom: 0.75rem;">Academic Demonstration Thresholds</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0;">
+              Performance and attendance badges are configurable demonstration thresholds rather than official college policies:
+            </p>
+            <dl class="detail-list">
+              <div class="detail-row">
+                <dt class="detail-label">CGPA &ge; 9.0</dt>
+                <dd class="detail-value"><span class="badge badge-excellent">Excellent</span></dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">CGPA 7.5 &ndash; 8.99</dt>
+                <dd class="detail-value"><span class="badge badge-good">Good</span></dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">CGPA 6.0 &ndash; 7.49</dt>
+                <dd class="detail-value"><span class="badge badge-average">Average</span></dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">CGPA &lt; 6.0</dt>
+                <dd class="detail-value"><span class="badge badge-poor">Needs Improvement</span></dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">Attendance &ge; 85%</dt>
+                <dd class="detail-value"><span class="badge badge-good">Good</span></dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">Attendance 75% &ndash; 84%</dt>
+                <dd class="detail-value"><span class="badge badge-warning">Warning</span></dd>
+              </div>
+              <div class="detail-row">
+                <dt class="detail-label">Attendance &lt; 75%</dt>
+                <dd class="detail-value"><span class="badge badge-poor">Low Attendance</span></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      window.CollegeAdmin.initSidebar('about');
+      await window.CollegeAdmin.requireAdminAuth();
+    });
+  </script>
+</body>
+</html>

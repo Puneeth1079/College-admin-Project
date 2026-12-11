@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Faculty — College Admin</title>
+  <link rel="stylesheet" href="style/style.css" />
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+</head>
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="btn btn-ghost btn-icon" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h2 class="topbar-title">Add Faculty</h2>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-icon" aria-label="Toggle theme"></button>
+          <div class="admin-pill">
+            <span id="adminAvatarInitials" class="admin-avatar">CA</span>
+            <div class="admin-meta">
+              <strong id="adminNameDisplay">Administrator</strong>
+              <span id="adminEmailDisplay">Loading...</span>
+            </div>
+          </div>
+          <button type="button" id="topbarLogoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="dashboard.html">Dashboard</a>
+          <span>/</span>
+          <a href="faculty.html">Faculty</a>
+          <span>/</span>
+          <span>Add Faculty</span>
+        </nav>
+
+        <div class="page-header">
+          <div>
+            <h1>Faculty Onboarding</h1>
+            <p>Add a new faculty member to the institutional directory.</p>
+          </div>
+          <a href="faculty.html" class="btn btn-secondary">&larr; Back to Faculty</a>
+        </div>
+
+        <section class="card">
+          <div id="formAlert" class="auth-alert auth-alert-error hidden" role="alert"></div>
+
+          <form id="addFacultyForm" novalidate>
+            <div class="form-section">
+              <h2 class="form-section-title">Personal &amp; Contact Information</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="facultyId">Faculty ID <span class="required-star">*</span></label>
+                  <input type="text" id="facultyId" name="facultyId" class="form-control" placeholder="e.g. FAC2026011" required />
+                  <span id="facultyIdError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="gender">Gender <span class="required-star">*</span></label>
+                  <select id="gender" name="gender" class="form-control" required></select>
+                  <span id="genderError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="firstName">First Name <span class="required-star">*</span></label>
+                  <input type="text" id="firstName" name="firstName" class="form-control" required />
+                  <span id="firstNameError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="lastName">Last Name <span class="required-star">*</span></label>
+                  <input type="text" id="lastName" name="lastName" class="form-control" required />
+                  <span id="lastNameError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email Address <span class="required-star">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="name@faculty.college.edu" required />
+                  <span id="emailError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Phone Number <span class="required-star">*</span></label>
+                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98100 21011" required />
+                  <span id="phoneError" class="field-error"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="form-section-title">Academic &amp; Employment Information</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="department">Department <span class="required-star">*</span></label>
+                  <select id="department" name="department" class="form-control" required></select>
+                  <span id="departmentError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="designation">Designation <span class="required-star">*</span></label>
+                  <select id="designation" name="designation" class="form-control" required></select>
+                  <span id="designationError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="qualification">Highest Qualification <span class="required-star">*</span></label>
+                  <input type="text" id="qualification" name="qualification" class="form-control" placeholder="e.g. Ph.D. in Computer Science" required />
+                  <span id="qualificationError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="specialization">Specialization</label>
+                  <input type="text" id="specialization" name="specialization" class="form-control" placeholder="Optional research area" />
+                  <span id="specializationError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="experience">Experience (Years) <span class="required-star">*</span></label>
+                  <input type="number" id="experience" name="experience" class="form-control" min="0" max="70" step="0.5" required />
+                  <span id="experienceError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="joiningDate">Joining Date <span class="required-star">*</span></label>
+                  <input type="date" id="joiningDate" name="joiningDate" class="form-control" required />
+                  <span id="joiningDateError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="salary">Monthly Salary <span class="required-star">*</span></label>
+                  <input type="number" id="salary" name="salary" class="form-control" min="0" step="100" required />
+                  <span id="salaryError" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="status">Employment Status <span class="required-star">*</span></label>
+                  <select id="status" name="status" class="form-control" required></select>
+                  <span id="statusError" class="field-error"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="subjects">Subjects Taught (comma-separated)</label>
+                  <input type="text" id="subjects" name="subjects" class="form-control" placeholder="e.g. Data Structures, Algorithms, Operating Systems" />
+                  <span id="subjectsError" class="field-error"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a href="faculty.html" class="btn btn-secondary">Cancel</a>
+              <button type="submit" id="submitBtn" class="btn btn-primary">Create Faculty</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/add-faculty.js"></script>
+</body>
+</html>

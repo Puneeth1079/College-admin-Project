@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty — College Admin</title>
+  <link rel="stylesheet" href="style/style.css" />
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+</head>
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="btn btn-ghost btn-icon" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h2 class="topbar-title">Faculty Management</h2>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-icon" aria-label="Toggle theme"></button>
+          <div class="admin-pill">
+            <span id="adminAvatarInitials" class="admin-avatar">CA</span>
+            <div class="admin-meta">
+              <strong id="adminNameDisplay">Administrator</strong>
+              <span id="adminEmailDisplay">Loading...</span>
+            </div>
+          </div>
+          <button type="button" id="topbarLogoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="dashboard.html">Dashboard</a>
+          <span>/</span>
+          <span>Faculty</span>
+        </nav>
+
+        <div class="page-header">
+          <div>
+            <h1>All Faculty Members</h1>
+            <p>Search, filter, sort, export, and manage teaching and department leadership records.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" id="exportFacultyCsvBtn" class="btn btn-secondary">Export CSV</button>
+            <a href="add-faculty.html" class="btn btn-primary">+ Add Faculty</a>
+          </div>
+        </div>
+
+        <section class="card filters-card" aria-label="Faculty Filters">
+          <div class="filters-grid">
+            <div class="form-group">
+              <label for="searchInput">Search (Name, ID, Email)</label>
+              <input type="search" id="searchInput" class="form-control" placeholder="e.g. FAC2026001 or Rajendra" />
+            </div>
+
+            <div class="form-group">
+              <label for="departmentFilter">Department</label>
+              <select id="departmentFilter" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="designationFilter">Designation</label>
+              <select id="designationFilter" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="statusFilter">Status</label>
+              <select id="statusFilter" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label>Experience Range (Years)</label>
+              <div style="display: flex; gap: 0.45rem;">
+                <input type="number" id="minExpFilter" class="form-control" placeholder="Min" min="0" max="70" />
+                <input type="number" id="maxExpFilter" class="form-control" placeholder="Max" min="0" max="70" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sortBySelect">Sort By</label>
+              <div style="display: flex; gap: 0.45rem;">
+                <select id="sortBySelect" class="form-control">
+                  <option value="createdAt">Newest Added</option>
+                  <option value="facultyId">Faculty ID</option>
+                  <option value="firstName">First Name</option>
+                  <option value="experience">Experience</option>
+                  <option value="designation">Designation</option>
+                  <option value="joiningDate">Joining Date</option>
+                </select>
+                <select id="sortOrderSelect" class="form-control" style="max-width: 110px;">
+                  <option value="desc">Desc</option>
+                  <option value="asc">Asc</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.65rem; margin-top: 1rem;">
+            <button type="button" id="resetFiltersBtn" class="btn btn-secondary btn-sm">Reset Filters</button>
+            <button type="button" id="applyFiltersBtn" class="btn btn-primary btn-sm">Apply Filters</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="table-toolbar">
+            <span id="recordsCountLabel" class="records-count">Loading faculty records...</span>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <label for="pageSizeSelect" style="font-size: 0.85rem; color: var(--text-muted);">Rows:</label>
+              <select id="pageSizeSelect" class="form-control" style="width: auto; padding: 0.35rem 0.6rem;">
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Faculty ID</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Designation</th>
+                  <th>Qualification</th>
+                  <th>Experience</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="facultyTableBody">
+                <tr>
+                  <td colspan="9" class="loading-state">
+                    <span class="spinner" aria-hidden="true"></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="paginationInfo" style="font-size: 0.85rem; color: var(--text-muted);">Page 1 of 1</span>
+            <div class="pagination-controls">
+              <button type="button" id="prevPageBtn" class="btn btn-secondary btn-sm">Previous</button>
+              <button type="button" id="nextPageBtn" class="btn btn-secondary btn-sm">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/faculty.js"></script>
+</body>
+</html>
